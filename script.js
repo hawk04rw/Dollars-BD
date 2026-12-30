@@ -392,6 +392,78 @@ function bang() {
 }
 
 // ====================================
+// BLOWING BREATH SOUND
+// ====================================
+
+function playBreathSound() {
+  const AudioContextClass =
+    window.AudioContext ||
+    window.webkitAudioContext;
+
+  if (!AudioContextClass) return;
+
+  if (!soundEffectsAudio || soundEffectsAudio.state === "closed") {
+    soundEffectsAudio = new AudioContextClass();
+  }
+
+  const audio = soundEffectsAudio;
+
+  const playBreath = () => {
+    const duration = 0.85;
+    const length = Math.floor(audio.sampleRate * duration);
+
+    const buffer = audio.createBuffer(
+      1,
+      length,
+      audio.sampleRate
+    );
+
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < length; i++) {
+      const fadeIn = Math.min(1, i / (length * 0.12));
+      const fadeOut = Math.pow(1 - i / length, 1.5);
+
+      data[i] =
+        (Math.random() * 2 - 1) *
+        fadeIn *
+        fadeOut;
+    }
+
+    const source = audio.createBufferSource();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+
+    filter.type = "lowpass";
+    filter.frequency.value = 1400;
+
+    gain.gain.setValueAtTime(0.001, audio.currentTime);
+    gain.gain.linearRampToValueAtTime(
+      0.28,
+      audio.currentTime + 0.12
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audio.currentTime + duration
+    );
+
+    source.buffer = buffer;
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(audio.destination);
+
+    source.start();
+    source.stop(audio.currentTime + duration);
+  };
+
+  if (audio.state === "suspended") {
+    audio.resume().then(playBreath).catch(console.warn);
+  } else {
+    playBreath();
+  }
+}
+
+// ====================================
 // CONFETTI RAIN
 // ====================================
 
@@ -465,8 +537,11 @@ candles.forEach(candle => {
   candle.onclick = async () => {
     if (candle.disabled || finaleStarted) return;
 
-    candle.classList.add("out");
-    candle.disabled = true;
+  // Play a soft blowing breath sound.
+playBreathSound();
+
+candle.classList.add("out");
+candle.disabled = true;
 
     const blownOut =
       document.querySelectorAll(".candle.out").length;
