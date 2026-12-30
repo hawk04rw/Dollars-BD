@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Dollar!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f3b2e;--mint:#dff3e4;--note:#b9e0c3;--gold:#f2b632;--coral:#ef5d60}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% 30%,#fff,var(--mint) 70%);color:var(--ink);font:1.1rem Outfit,sans-serif;text-align:center}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+h1,h2,h3,.line{font-family:Fraunces,serif;line-height:1.15}
+h1{font-size:clamp(2rem,8vw,4rem)}
+h2{font-size:clamp(2rem,8vw,3.5rem)}
+.scene{display:none;min-height:100vh;padding:24px;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.scene.active{display:flex;animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+button{font:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+.gift{position:relative;width:160px;height:160px;animation:wiggle 2s infinite}
+.box,.lid{position:absolute;display:block;border-radius:8px}
+.box{left:10px;bottom:0;width:140px;height:110px;background:linear-gradient(90deg,var(--coral) 42%,var(--gold) 42% 58%,var(--coral) 58%)}
+.lid{top:18px;left:0;width:160px;height:36px;z-index:1;background:linear-gradient(90deg,#d94a4d 43%,var(--gold) 43% 57%,#d94a4d 57%);transition:transform .6s}
+.gift.open{animation:none}
+.gift.open .lid{transform:translateY(-80px) rotate(-25deg)}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}75%,85%{transform:rotate(-7deg)}80%,90%{transform:rotate(7deg)}}
+.line{font-size:clamp(2rem,9vw,4.5rem);max-width:15ch}
+.line span{display:inline-block;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(12deg) scale(.4)}}
+.cake{width:min(280px,90vw)}
+.candles{display:flex;justify-content:center;gap:36px}
+.candle{width:24px;height:90px;position:relative}
+.candle::after{content:"";position:absolute;bottom:0;left:7px;width:10px;height:55px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--coral) 0 6px,#fff 6px 12px)}
+.candle::before{content:"";position:absolute;top:5px;left:3px;width:18px;height:28px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:var(--gold);box-shadow:0 0 24px 8px #f2b63288;animation:flame .3s infinite alternate}
+.candle.out::before{display:none}
+@keyframes flame{to{transform:scale(.85,1.1) rotate(4deg)}}
+.tier{margin:0 auto;border-radius:14px 14px 4px 4px;border-top:18px solid #fff}
+.top{width:72%;height:70px;background:var(--gold)}
+.bottom{width:100%;height:90px;background:var(--coral)}
+.hbd{color:var(--coral);animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.06)}}
+.note{position:relative;width:min(520px,100%);padding:32px 24px;background:repeating-radial-gradient(circle,transparent 0 9px,#0f3b2e12 9px 10px),var(--note);border:4px double var(--ink);box-shadow:0 0 0 8px var(--note),0 24px 40px #0f3b2e44;animation:flip 1.4s .3s both}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(180deg) scale(.4)}}
+.corner{position:absolute;font:900 2rem Fraunces,serif;top:8px;left:16px}
+.corner.br{top:auto;left:auto;bottom:8px;right:16px}
+.seal{width:120px;height:120px;margin:0 auto 16px;border-radius:50%;border:4px solid var(--ink);background:var(--mint);display:grid;place-items:center;font:900 3rem Fraunces,serif}
+.wish{max-width:42ch;line-height:1.6}
+.btn{background:var(--ink);color:#fff;padding:14px 28px;border-radius:99px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#fx{display:none}}
+body{background:radial-gradient(circle at 15% 20%,#ff5fa255 0 8%,transparent 22%),radial-gradient(circle at 85% 30%,#f2b63255 0 8%,transparent 22%),radial-gradient(circle at 25% 85%,#4ad0c855 0 10%,transparent 26%),linear-gradient(160deg,#2a1055,#5b1a6e 55%,#1b1b5e);background-attachment:fixed;color:#fff}
+.bunting{position:fixed;top:0;left:0;right:0;height:34px;background:linear-gradient(135deg,var(--gold) 25%,transparent 25%) 0 0/40px 68px,linear-gradient(225deg,var(--coral) 25%,transparent 25%) 0 0/40px 68px;border-top:4px solid #fff}
+.hbd{color:var(--gold);text-shadow:0 0 24px #ff5fa2}
+.note{color:var(--ink)}
+.btn{background:var(--gold);color:#2a1055}
+.letter{max-width:44ch;line-height:1.7;background:#ffffff1f;border-radius:16px;padding:24px}
+.letter p+p{margin-top:14px}
+.gun{position:relative;width:min(300px,85vw);height:110px}
+.gun i{position:absolute;display:block}
+.barrel{left:0;width:190px;height:18px;top:22px;border-radius:4px;background:linear-gradient(#eee,#778)}
+.barrel.two{top:42px}
+.stock{left:180px;top:24px;width:118px;height:64px;background:#a5612f;clip-path:polygon(0 0,45% 8%,100% 30%,100% 100%,68% 88%,30% 48%,0 52%)}
+.grip{left:148px;top:58px;width:34px;height:28px;border:4px solid #dde;border-top:0;border-radius:0 0 18px 18px}
+.gun.fire{animation:kick .4s}
+@keyframes kick{30%{transform:translateX(34px) rotate(8deg)}}
+.flash{position:fixed;inset:0;background:#fff;z-index:9;pointer-events:none;animation:flash .5s forwards}
+@keyframes flash{to{opacity:0}}
+
+/* Premium birthday experience */
+:root{
+  --ink:#18243d;--mint:#f7f2e9;--note:#fffaf0;--gold:#f4c66a;
+  --coral:#e77b78;--midnight:#17152f;--lavender:#b9a7e8;
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100svh;
+  padding:clamp(34px,5vw,64px) 14px 28px;
+  background:
+    radial-gradient(ellipse at 12% 18%,#e77b7830,transparent 28%),
+    radial-gradient(ellipse at 88% 76%,#f4c66a25,transparent 30%),
+    radial-gradient(ellipse at 50% 0%,#7562a944,transparent 42%),
+    linear-gradient(145deg,#111329 0%,#242044 48%,#17152f 100%);
+  background-attachment:fixed;
+  color:#fffaf4;
+  font-size:clamp(1rem,1.5vw,1.12rem);
+}
+main{width:100%;max-width:980px;margin:0 auto}
+.bunting{
+  height:26px;opacity:.9;z-index:6;
+  filter:drop-shadow(0 5px 8px #0005);
+  background:
+    linear-gradient(135deg,#f4c66a 25%,transparent 25%) 0 0/38px 52px,
+    linear-gradient(225deg,#e77b78 25%,transparent 25%) 0 0/38px 52px;
+  border:0
+}
+#fx{z-index:4}
+.scene{
+  min-height:calc(100svh - 95px);
+  padding:clamp(26px,5vw,58px) 18px;
+  gap:clamp(18px,3.2vh,30px);
+}
+.scene.active{animation:sceneReveal .75s cubic-bezier(.2,.75,.25,1) both}
+@keyframes sceneReveal{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+h1,h2,h3,.line{letter-spacing:-.035em}
+h1{max-width:13ch;font-size:clamp(2.7rem,8vw,5.5rem);line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.1rem,6vw,4rem);text-wrap:balance}
+h3{font-size:clamp(1.55rem,4vw,2rem)}
+.scene p{color:#e8e1f2;line-height:1.65}
+#start>p{max-width:38ch}
+.gun{
+  width:min(300px,80vw);height:112px;
+  border:1px solid #ffffff20;border-radius:24px;
+  background:linear-gradient(145deg,#ffffff16,#ffffff05);
+  box-shadow:0 18px 55px #0004,inset 0 1px #ffffff25;
+  transition:transform .25s,box-shadow .25s;
+}
+.gun:hover{transform:translateY(-4px);box-shadow:0 24px 60px #0006,inset 0 1px #ffffff30}
+.gun:active{transform:scale(.97)}
+.barrel{background:linear-gradient(#fff8e9,#a9a6b7 55%,#64647d);box-shadow:inset 0 2px 3px #fff9}
+.barrel.two{background:linear-gradient(#fff8e9,#85839b)}
+.stock{background:linear-gradient(135deg,#d99b68,#86502f 70%,#593322);filter:drop-shadow(0 4px 3px #0005)}
+.grip{border-color:#d8d5e5}
+.line{
+  max-width:16ch;font-size:clamp(2.4rem,8vw,5rem);
+  color:#fff8ed;text-shadow:0 8px 30px #0005;text-wrap:balance
+}
+.line span{margin:0 .08em}
+.cake{width:min(330px,86vw);padding-top:8px;filter:drop-shadow(0 18px 22px #0005)}
+.candles{gap:clamp(24px,7vw,42px);margin-bottom:4px}
+.candle{width:27px;height:94px;border-radius:10px 10px 3px 3px;transition:transform .2s}
+.candle:hover{transform:translateY(-5px)}
+.candle:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.candle::after{left:8px;width:11px;height:58px;background:repeating-linear-gradient(45deg,#e77b78 0 6px,#fff4e4 6px 12px);box-shadow:0 3px 8px #0003}
+.candle::before{top:0;left:3px;width:21px;height:31px;background:radial-gradient(ellipse at 50% 70%,#fff5a8 0 18%,#ffd16b 42%,#f18b49 76%);box-shadow:0 0 25px 9px #f4c66a66}
+.tier{border-radius:16px 16px 9px 9px;border-top:10px solid #fff3df;box-shadow:inset 0 -10px 18px #0002,0 8px 12px #0002}
+.top{width:70%;height:72px;background:linear-gradient(135deg,#f6d88d,#e9ad55)}
+.bottom{height:92px;background:linear-gradient(135deg,#f08b86,#c9546d)}
+.hbd{color:#f6d88d;text-shadow:0 0 28px #f4c66a55;animation:beat 1.5s ease-in-out infinite}
+.note{
+  width:min(560px,100%);padding:clamp(28px,5vw,44px) 26px;
+  color:#20243b;background:linear-gradient(145deg,#fffdf6,#f3e7d0);
+  border:1px solid #f4c66a;border-radius:22px;
+  box-shadow:0 0 0 7px #f4c66a18,0 26px 70px #0006;
+  animation:flip 1.2s .25s both
+}
+.note::before{content:"";position:absolute;inset:9px;border:1px solid #d9bd86;border-radius:15px;pointer-events:none}
+.corner{color:#a46c3c;font-size:1.6rem;top:18px;left:22px}
+.corner.br{bottom:18px;right:22px}
+.seal{
+  width:104px;height:104px;margin:0 auto 18px;
+  color:#fff8ed;background:linear-gradient(145deg,#39345e,#17152f);
+  border:4px solid #e8c77e;box-shadow:0 8px 20px #17152f30;
+  font-size:2.55rem;letter-spacing:-.06em
+}
+.note h3{color:#26213d;margin-bottom:8px}
+.note>p{color:#78664c;font-size:.98rem}
+.letter{
+  width:min(560px,100%);max-width:unset;padding:clamp(22px,4vw,34px);
+  color:#f8f0e8;text-align:left;line-height:1.8;
+  background:linear-gradient(145deg,#ffffff17,#ffffff0a);
+  border:1px solid #ffffff25;border-radius:20px;
+  box-shadow:0 18px 50px #0002;backdrop-filter:blur(12px)
+}
+.letter p{color:#f4edf7}
+.letter p+p{margin-top:13px}
+.btn{
+  min-height:50px;padding:14px 30px;border:1px solid #f9dda1;
+  background:linear-gradient(135deg,#f6d88d,#e9b95e);
+  color:#27213b;border-radius:999px;font-weight:700;
+  box-shadow:0 10px 28px #0003;transition:transform .2s,filter .2s,box-shadow .2s
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.05);box-shadow:0 14px 32px #0004}
+.btn:active{transform:translateY(0) scale(.98)}
+button:disabled{cursor:default}
+.flash{background:#fff9e8}
+@media(max-width:520px){
+  body{padding:30px 10px 18px}
+  .scene{min-height:calc(100svh - 70px);padding:24px 12px;gap:20px}
+  .gun{height:100px}
+  .letter{text-align:left}
+  .note{padding:34px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .scene.active{animation:none}
+  .gun,.candle,.btn{transition:none}
+}
+
+</style>
+</head>
+<body>
+<div class="bunting" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<section id="start" class="scene active">
+  <button id="gun" class="gun" aria-label="Fire the confetti shotgun"><i class="barrel"></i><i class="barrel two"></i><i class="stock"></i><i class="grip"></i></button>
+  <h1>Dollar, this is for you</h1>
+  <p>Turn your sound on, then tap the confetti shotgun.</p>
+</section>
+<section id="story" class="scene"><p id="line" class="line" aria-live="polite"></p></section>
+<section id="cake" class="scene">
+  <h2>Make a wish, Dollar</h2>
+  <div class="cake">
+    <div class="candles">
+      <button class="candle" aria-label="Blow out candle"></button>
+      <button class="candle" aria-label="Blow out candle"></button>
+      <button class="candle" aria-label="Blow out candle"></button>
+    </div>
+    <div class="tier top"></div>
+    <div class="tier bottom"></div>
+  </div>
+  <p>Tap each flame to blow it out.</p>
+</section>
+<section id="finale" class="scene">
+  <h2 class="hbd">Happy Birthday!</h2>
+  <div class="note">
+    <span class="corner">1</span><span class="corner br">1</span>
+    <div class="seal">DU</div>
+    <h3>Dollar Uzabumwana</h3>
+    <p>One of one. Worth more than any money.</p>
+  </div>
+  <div class="letter">
+    <p>Dear Dollar,</p>
+    <p>Some people pass through our lives. A few make life feel like home. You are one of those few.</p>
+    <p>I may not say it often, but I am grateful for you. May this new year of your life bring you good health, open doors, peace in your heart and dreams that come true.</p>
+    <p>Whatever comes next, I am cheering for you. Happy birthday, my best friend.</p>
+  </div>
+  <button id="replay" class="btn">Watch again</button>
+</section>
+</main>
+<script>
+// Edit these lines to change the messages
+const LINES = [
+  "Hey Dollar!",
+  "Today the world celebrates you.",
+  "Or at least, I do, very loudly.",
+  "You are more than a friend to me.",
+  "You make good days brighter.",
+  "And hard days easier to carry.",
+  "Thank you for every laugh.",
+  "Thank you for staying.",
+  "I am proud to call you my best friend.",
+  "Now, something sweet for you"
+];
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const candles = document.querySelectorAll(".candle");
+const show = id => {
+  document.querySelectorAll(".scene").forEach(s => s.classList.toggle("active", s.id === id));
+  scrollTo(0, 0);
+};
+
+// Happy Birthday melody, generated in the browser
+let audio;
+function playSong() {
+  if (!audio) return;
+  const notes = [[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],
+    [392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],
+    [392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,1],
+    [698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+  let t = audio.currentTime + .1;
+  for (const [freq, beats] of notes) {
+    const len = beats * .45, osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(.001, t);
+    gain.gain.exponentialRampToValueAtTime(.2, t + .03);
+    gain.gain.exponentialRampToValueAtTime(.001, t + len);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + len);
+    t += len;
+  }
+}
+
+// Confetti, gold coins and balloons
+const canvas = $("fx"), ctx = canvas.getContext("2d");
+const EMOJI = ["🎂", "🎉", "🎁", "💖", "⭐", "🧁", "🎈"];
+const COLORS = ["#ef5d60", "#f2b632", "#2f9e6e", "#4a7bd0"];
+let bits = [], running = false;
+let rainTimer = null, sequenceStarted = false, finaleStarted = false;
+const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+addEventListener("resize", resize);
+resize();
+
+function add(type, count) {
+  for (let i = 0; i < count; i++) {
+    const up = type === "balloon";
+    bits.push({
+      type,
+      x: Math.random() * canvas.width,
+      y: up ? canvas.height + 50 + Math.random() * 400 : -Math.random() * canvas.height,
+      vy: up ? -1.5 - Math.random() * 2 : 2 + Math.random() * 3,
+      r: up ? 18 + Math.random() * 14 : 7 + Math.random() * 6,
+      a: Math.random() * 6,
+      e: Math.floor(Math.random() * EMOJI.length),
+      color: COLORS[i % COLORS.length]
+    });
+  }
+  if (!running) { running = true; requestAnimationFrame(draw); }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  bits = bits.filter(b => b.type === "balloon" ? b.y > -100 : b.y < canvas.height + 30);
+  for (const b of bits) {
+    b.y += b.vy;
+    b.a += .08;
+    ctx.save();
+    ctx.translate(b.x + Math.sin(b.a / 3) * 12, b.y);
+    ctx.fillStyle = b.color;
+    ctx.beginPath();
+    if (b.type === "balloon") {
+      ctx.ellipse(0, 0, b.r, b.r * 1.25, 0, 0, 7);
+      ctx.fill();
+      ctx.strokeStyle = "#0f3b2e66";
+      ctx.beginPath();
+      ctx.moveTo(0, b.r * 1.25);
+      ctx.quadraticCurveTo(10, b.r * 2, 0, b.r * 3);
+      ctx.stroke();
+    } else if (b.type === "coin") {
+      ctx.scale(Math.abs(Math.cos(b.a)) + .1, 1);
+      ctx.fillStyle = "#f2b632";
+      ctx.arc(0, 0, b.r + 4, 0, 7);
+      ctx.fill();
+      ctx.fillStyle = "#0f3b2e";
+      ctx.font = `bold ${b.r + 6}px serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("$", 0, 1);
+    } else if (b.type === "emoji") {
+      ctx.rotate(Math.sin(b.a / 2) / 3);
+      ctx.font = `${b.r * 3}px serif`;
+      ctx.fillText(EMOJI[b.e], 0, 0);
+    } else {
+      ctx.rotate(b.a);
+      ctx.fillRect(-b.r / 2, -b.r / 4, b.r, b.r / 2);
+    }
+    ctx.restore();
+  }
+  running = bits.length > 0;
+  if (running) requestAnimationFrame(draw);
+}
+
+function bang() {
+  if (!audio) return;
+  const len = audio.sampleRate * .4;
+  const buf = audio.createBuffer(1, len, audio.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const src = audio.createBufferSource();
+  src.buffer = buf;
+  src.connect(audio.destination);
+  src.start();
+}
+
+function rain() {
+  if (document.hidden || bits.length > 260) return;
+  add("confetti", 14);
+  add("emoji", 3);
+  add("coin", 2);
+}
+
+$("gun").onclick = async () => {
+  if (sequenceStarted) return;
+  sequenceStarted = true;
+  // Sound must be unlocked by a tap
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (Ctx) { audio = new Ctx(); audio.resume(); }
+  $("gun").disabled = true;
+  $("gun").classList.add("fire");
+  bang();
+  const flash = document.createElement("div");
+  flash.className = "flash";
+  document.body.append(flash);
+  add("confetti", 200);
+  add("emoji", 30);
+  if (!rainTimer) rainTimer = setInterval(rain, 700);
+  await wait(1400);
+  show("story");
+  for (const text of LINES) {
+    $("line").textContent = "";
+    text.split(" ").forEach((word, i) => {
+      const span = document.createElement("span");
+      span.textContent = word;
+      span.style.animationDelay = `${i * .15}s`;
+      $("line").append(span, " ");
+    });
+    await wait(3000);
+  }
+  show("cake");
+};
+
+candles.forEach(candle => candle.onclick = async () => {
+  if (candle.disabled || finaleStarted) return;
+  candle.classList.add("out");
+  candle.disabled = true;
+  if (document.querySelectorAll(".candle.out").length < candles.length) return;
+  finaleStarted = true;
+  await wait(900);
+  show("finale");
+  playSong();
+  add("balloon", 25);
+  for (let i = 0; i < 6; i++) {
+    add("confetti", 60);
+    add("coin", 8);
+    await wait(1800);
+  }
+});
+
+$("replay").onclick = () => {
+  if (rainTimer) clearInterval(rainTimer);
+  location.reload();
+};
+</script>
+</body>
+</html>
