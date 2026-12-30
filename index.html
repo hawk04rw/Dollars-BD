@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Dollar!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bunting" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<section id="start" class="scene active">
+  <button id="gun" class="gun" aria-label="Fire the confetti shotgun"><i class="barrel"></i><i class="barrel two"></i><i class="stock"></i><i class="grip"></i></button>
+  <h1>Dollar, this is for you</h1>
+  <p>Turn your sound on, then tap the confetti shotgun.</p>
+</section>
+<section id="story" class="scene"><p id="line" class="line" aria-live="polite"></p></section>
+<section id="cake" class="scene">
+  <h2>Make a wish, Dollar</h2>
+  <div class="cake">
+    <div class="candles">
+      <button class="candle" aria-label="Blow out candle"></button>
+      <button class="candle" aria-label="Blow out candle"></button>
+      <button class="candle" aria-label="Blow out candle"></button>
+    </div>
+    <div class="tier top"></div>
+    <div class="tier bottom"></div>
+  </div>
+  <p>Tap each flame to blow it out.</p>
+</section>
+<section id="finale" class="scene">
+  <h2 class="hbd">Happy Birthday!</h2>
+  <div class="note">
+    <span class="corner">1</span><span class="corner br">1</span>
+    <div class="seal">DU</div>
+    <h3>Dollar Uzabumwana</h3>
+    <p>One of one. Worth more than any money.</p>
+  </div>
+  <div class="letter">
+    <p>Dear Dollar,</p>
+    <p>Some people pass through our lives. A few make life feel like home. You are one of those few.</p>
+    <p>I may not say it often, but I am grateful for you. May this new year of your life bring you good health, open doors, peace in your heart and dreams that come true.</p>
+    <p>Whatever comes next, I am cheering for you. Happy birthday, my best friend.</p>
+  </div>
+  <button id="replay" class="btn">Watch again</button>
+</section>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>
