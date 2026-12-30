@@ -1,7 +1,7 @@
 
 const LINES = [
   "Hey Dollar! Here Is ",
-  "Wish From IT HAWK",
+  "BirtDay Wish From IT HAWK",
   "ToDay Is Your Birth Day",
   "Today the world Celebrates You.",
   "Or at least, I do, very Loudly.",
