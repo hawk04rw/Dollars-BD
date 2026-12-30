@@ -3,15 +3,15 @@ const LINES = [
   "Hey Dollar! Here Is ",
   "Wish From IT HAWK",
   "ToDay Is Your Birth Day",
-  "Today the world celebrates you.",
-  "Or at least, I do, very loudly.",
-  "You are more than a Friend to me.",
+  "Today the world Celebrates You.",
+  "Or at least, I do, very Loudly.",
+  "You are more than a Friend To Me.",
   "You make good days brighter.",
   "Thank you for every laugh.",
   "Thank you for staying.",
   "I am proud to call you a friend.",
   "HAPPY BITHDAY BIGMAN",
-  "Now, something sweet for you"
+  "Now, something Sweet for You"
 ];
 
 const $ = id => document.getElementById(id);
@@ -23,82 +23,38 @@ const show = id => {
   document.querySelectorAll(".scene").forEach(scene => {
     scene.classList.toggle("active", scene.id === id);
   });
-
   window.scrollTo(0, 0);
 };
 
-// ====================================
-// BACKGROUND BIRTHDAY MUSIC
-// ====================================
+// REAL BIRTHDAY MUSIC
+const happySong = new Audio("happy-song.mp3");
+const shaolinSong = new Audio("shaolin.mp3");
 
-let audio = null;
-let musicTimer = null;
-let musicIndex = 0;
-let musicStarted = false;
+happySong.preload = "auto";
+shaolinSong.preload = "auto";
+happySong.volume = 0.9;
+shaolinSong.volume = 0.9;
 
-const notes = [
-  [392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],
-  [392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],
-  [392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,1],
-  [698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]
-];
+async function playTrackFromStart(track) {
+  happySong.pause();
+  shaolinSong.pause();
 
-function playNextNote() {
-  if (!audio || audio.state !== "running") return;
-
-  const [frequency, beats] = notes[musicIndex];
-
-  const duration = beats * .45;
-  const now = audio.currentTime;
-
-  const oscillator = audio.createOscillator();
-  const gain = audio.createGain();
-
-  oscillator.type = "triangle";
-  oscillator.frequency.value = frequency;
-
-  gain.gain.setValueAtTime(.001, now);
-  gain.gain.exponentialRampToValueAtTime(.16, now + .03);
-  gain.gain.exponentialRampToValueAtTime(
-    .001,
-    now + duration
-  );
-
-  oscillator.connect(gain);
-  gain.connect(audio.destination);
-
-  oscillator.start(now);
-  oscillator.stop(now + duration);
-
-  musicIndex = (musicIndex + 1) % notes.length;
-}
-
-function playSong() {
-  if (!audio || musicStarted) return;
-
-  musicStarted = true;
-  musicIndex = 0;
-
-  playNextNote();
-
-  musicTimer = setInterval(() => {
-    playNextNote();
-  }, 450);
-}
-
-function stopSong() {
-  if (musicTimer) {
-    clearInterval(musicTimer);
-    musicTimer = null;
+  try {
+    track.currentTime = 0;
+    await track.play();
+  } catch (error) {
+    console.warn("The birthday song could not play:", error);
   }
-
-  musicStarted = false;
 }
 
-// ====================================
-// CONFETTI CANVAS
-// ====================================
+function stopBirthdaySongs() {
+  [happySong, shaolinSong].forEach(track => {
+    track.pause();
+    track.currentTime = 0;
+  });
+}
 
+// CONFETTI CANVAS
 const canvas = $("fx");
 const ctx = canvas.getContext("2d");
 
@@ -108,7 +64,6 @@ const COLORS = ["#ef5d60", "#f2b632", "#2f9e6e", "#4a7bd0"];
 let bits = [];
 let running = false;
 let rainTimer = null;
-
 let sequenceStarted = false;
 let finaleStarted = false;
 
@@ -127,19 +82,15 @@ function add(type, count) {
     bits.push({
       type,
       x: Math.random() * canvas.width,
-
       y: up
         ? canvas.height + 50 + Math.random() * 400
         : -Math.random() * canvas.height,
-
       vy: up
         ? -1.5 - Math.random() * 2
         : 2 + Math.random() * 3,
-
       r: up
         ? 18 + Math.random() * 14
         : 7 + Math.random() * 6,
-
       a: Math.random() * 6,
       e: Math.floor(Math.random() * EMOJI.length),
       color: COLORS[i % COLORS.length]
@@ -163,10 +114,9 @@ function draw() {
 
   for (const b of bits) {
     b.y += b.vy;
-    b.a += .08;
+    b.a += 0.08;
 
     ctx.save();
-
     ctx.translate(
       b.x + Math.sin(b.a / 3) * 12,
       b.y
@@ -176,31 +126,16 @@ function draw() {
     ctx.beginPath();
 
     if (b.type === "balloon") {
-      ctx.ellipse(
-        0, 0,
-        b.r,
-        b.r * 1.25,
-        0, 0, Math.PI * 2
-      );
-
+      ctx.ellipse(0, 0, b.r, b.r * 1.25, 0, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.strokeStyle = "#0f3b2e66";
       ctx.beginPath();
       ctx.moveTo(0, b.r * 1.25);
-
-      ctx.quadraticCurveTo(
-        10,
-        b.r * 2,
-        0,
-        b.r * 3
-      );
-
+      ctx.quadraticCurveTo(10, b.r * 2, 0, b.r * 3);
       ctx.stroke();
-
     } else if (b.type === "coin") {
-      ctx.scale(Math.abs(Math.cos(b.a)) + .1, 1);
-
+      ctx.scale(Math.abs(Math.cos(b.a)) + 0.1, 1);
       ctx.fillStyle = "#f2b632";
       ctx.arc(0, 0, b.r + 4, 0, Math.PI * 2);
       ctx.fill();
@@ -210,21 +145,13 @@ function draw() {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("$", 0, 1);
-
     } else if (b.type === "emoji") {
       ctx.rotate(Math.sin(b.a / 2) / 3);
       ctx.font = `${b.r * 3}px serif`;
       ctx.fillText(EMOJI[b.e], 0, 0);
-
     } else {
       ctx.rotate(b.a);
-
-      ctx.fillRect(
-        -b.r / 2,
-        -b.r / 4,
-        b.r,
-        b.r / 2
-      );
+      ctx.fillRect(-b.r / 2, -b.r / 4, b.r, b.r / 2);
     }
 
     ctx.restore();
@@ -237,40 +164,49 @@ function draw() {
   }
 }
 
-// ====================================
 // SHOTGUN SOUND
-// ====================================
+let soundEffectsAudio = null;
 
 function bang() {
-  if (!audio || audio.state !== "running") return;
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
 
-  const length = Math.floor(audio.sampleRate * .4);
+  if (!AudioContextClass) return;
 
-  const buffer = audio.createBuffer(
-    1,
-    length,
-    audio.sampleRate
-  );
-
-  const data = buffer.getChannelData(0);
-
-  for (let i = 0; i < length; i++) {
-    data[i] =
-      (Math.random() * 2 - 1) *
-      Math.pow(1 - i / length, 3);
+  if (!soundEffectsAudio || soundEffectsAudio.state === "closed") {
+    soundEffectsAudio = new AudioContextClass();
   }
 
-  const source = audio.createBufferSource();
+  const playBang = () => {
+    const length = Math.floor(soundEffectsAudio.sampleRate * 0.4);
+    const buffer = soundEffectsAudio.createBuffer(
+      1,
+      length,
+      soundEffectsAudio.sampleRate
+    );
 
-  source.buffer = buffer;
-  source.connect(audio.destination);
-  source.start();
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < length; i++) {
+      data[i] =
+        (Math.random() * 2 - 1) *
+        Math.pow(1 - i / length, 3);
+    }
+
+    const source = soundEffectsAudio.createBufferSource();
+    source.buffer = buffer;
+    source.connect(soundEffectsAudio.destination);
+    source.start();
+  };
+
+  if (soundEffectsAudio.state === "suspended") {
+    soundEffectsAudio.resume().then(playBang).catch(console.warn);
+  } else {
+    playBang();
+  }
 }
 
-// ====================================
 // CONFETTI RAIN
-// ====================================
-
 function rain() {
   if (document.hidden || bits.length > 260) return;
 
@@ -279,37 +215,20 @@ function rain() {
   add("coin", 2);
 }
 
-// ====================================
 // START BIRTHDAY EXPERIENCE
-// ====================================
-
 $("gun").onclick = async () => {
   if (sequenceStarted) return;
 
   sequenceStarted = true;
 
-  const AudioContextClass =
-    window.AudioContext ||
-    window.webkitAudioContext;
-
-  if (AudioContextClass) {
-    audio = new AudioContextClass();
-
-    try {
-      await audio.resume();
-      playSong();
-    } catch (error) {
-      console.warn("Audio could not start:", error);
-    }
-  }
-
   $("gun").disabled = true;
   $("gun").classList.add("fire");
 
+  // Shotgun first, HAPPY SONG from 0:00.
   bang();
+  playTrackFromStart(happySong);
 
   const flash = document.createElement("div");
-
   flash.className = "flash";
   document.body.append(flash);
 
@@ -321,32 +240,28 @@ $("gun").onclick = async () => {
   }
 
   await wait(1400);
-
   show("story");
 
-  // Birthday message animation
   for (const text of LINES) {
     $("line").textContent = "";
 
     text.split(" ").forEach((word, index) => {
       const span = document.createElement("span");
-
       span.textContent = word;
-      span.style.animationDelay = `${index * .15}s`;
-
+      span.style.animationDelay = `${index * 0.15}s`;
       $("line").append(span, " ");
     });
 
     await wait(3000);
   }
 
+  // Stop HAPPY SONG when cake appears.
+  happySong.pause();
+  happySong.currentTime = 0;
   show("cake");
 };
 
-// ====================================
 // BLOW OUT BIRTHDAY CANDLES
-// ====================================
-
 candles.forEach(candle => {
   candle.onclick = async () => {
     if (candle.disabled || finaleStarted) return;
@@ -362,34 +277,32 @@ candles.forEach(candle => {
     finaleStarted = true;
 
     await wait(900);
-
     show("finale");
 
-    // Music continues without restarting
+    // SHAOLIN from 0:00 after the final candle.
+    playTrackFromStart(shaolinSong);
+
     add("balloon", 25);
 
     for (let i = 0; i < 6; i++) {
       add("confetti", 60);
       add("coin", 8);
-
       await wait(1800);
     }
   };
 });
 
-// ====================================
 // REPLAY
-// ====================================
-
 $("replay").onclick = () => {
   if (rainTimer) {
     clearInterval(rainTimer);
+    rainTimer = null;
   }
 
-  stopSong();
+  stopBirthdaySongs();
 
-  if (audio) {
-    audio.close();
+  if (soundEffectsAudio && soundEffectsAudio.state !== "closed") {
+    soundEffectsAudio.close();
   }
 
   location.reload();
